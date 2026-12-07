@@ -14,6 +14,8 @@ AES-128 加密流程如下, 共會進行 11 round (initial 加 10 個 round key)
 
 
 
+### Data processing
+將 128 bit 的 data 切成 4*4 個 block 進行 GF(2^8) 的操作
 ```
 input      [127:0] din;  // data input
 
