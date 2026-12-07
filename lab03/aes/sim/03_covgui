@@ -1,0 +1,2 @@
+#!/bin/bash
+verdi -cov -covdir ./cov_work/simv.vdb &

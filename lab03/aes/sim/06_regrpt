@@ -1,0 +1,7 @@
+#!/bin/bash
+declare -a cov_dir
+           cov_dir[1]="cov_work"
+
+for dir in "${!cov_dir[@]}"; do
+   ./04_grep ${cov_dir[$dir]} | tee summary.log
+done

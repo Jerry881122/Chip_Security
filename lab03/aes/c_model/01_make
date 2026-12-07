@@ -1,0 +1,3 @@
+rm -rf aes_main.out
+gcc -Wall aes_main.c -o aes_main.out -lcrypto
+./aes_main.out

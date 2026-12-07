@@ -1,0 +1,5 @@
+rm -rf evp_aes_ecb_clr.o
+gcc -g -fPIC -c evp_aes_ecb_clr.c -lcrypto
+
+rm -rf evp_aes_ecb_clr.so
+gcc -shared evp_aes_ecb_clr.o -o evp_aes_ecb_clr.so -lcrypto

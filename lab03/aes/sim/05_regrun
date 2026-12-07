@@ -1,0 +1,32 @@
+#!/bin/bash
+declare -a testlist
+           testlist[1]="test_1k_1d_simple"
+           testlist[2]="test_1k_1d_delay"
+           testlist[3]="test_1k_1d_burst"
+           testlist[4]="test_1k_nd_delay"
+           testlist[5]="test_1k_nd_burst"
+           testlist[6]="test_all_random"
+
+
+         mkdir -p cov_work
+         cov_dir="cov_work";
+
+   for id in "${!testlist[@]}"; do
+         testname=${testlist[$id]}
+         test=${testlist[$id]}
+   
+         vcs -full64 -R \
+             -f vcs.f \
+             ../c_model/evp_aes_ecb_clr.so \
+             -cm line+branch+cond+fsm \
+             -cm_dir  ./"$cov_dir"/simv \
+             -cm_hier dut.hier \
+             -cm_line contassign \
+             -cm_cond std+allops \
+             -cm_noconst \
+             -cm_fsmopt report2StateFsms \
+             -cm_name ${testname} \
+             -l ./"$cov_dir"/${testname}.log \
+             -f sim.f +${test}
+   done
+
